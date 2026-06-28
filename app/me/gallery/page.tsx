@@ -1,0 +1,84 @@
+import Image from "next/image";
+
+export default function Gallery() {
+  const galleryImages = [
+    {
+      src: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=600&auto=format&fit=crop",
+      alt: "Writing clean JS code on VS Code",
+      caption: "Writing clean JS code on VS Code",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=600&auto=format&fit=crop",
+      alt: "Polishing UX interactions on client app",
+      caption: "Polishing UX interactions on client app",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600&auto=format&fit=crop",
+      alt: "Reviewing database tables and structures",
+      caption: "Reviewing database tables and structures",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop",
+      alt: "Debugging dark theme configurations",
+      caption: "Debugging dark theme configurations",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=600&auto=format&fit=crop",
+      alt: "Pair programming in Scrum/Agile session",
+      caption: "Pair programming in Scrum/Agile session",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=600&auto=format&fit=crop",
+      alt: "Deploying Docker container images to cloud",
+      caption: "Deploying Docker container images to cloud",
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      {/* Header */}
+      <div className="mb-12 text-center sm:text-left">
+        <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Coding{" "}
+          <span className="bg-gradient-to-r from-brand-cyan to-brand-violet bg-clip-text text-transparent">
+            Gallery
+          </span>
+        </h1>
+        <p className="mt-2 text-sm text-zinc-400 font-mono">
+          Visual glimpses into my daily coding setup, team discussions, and developer environments.
+        </p>
+      </div>
+
+      {/* Grid of Images */}
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {galleryImages.map((image, index) => (
+          <div
+            key={index}
+            className="glass-panel group relative overflow-hidden rounded-2xl p-3 transition-all duration-300 flex flex-col"
+          >
+            {/* Image Container with Aspect Ratio */}
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-zinc-900">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(max-w-7xl) 100vw, 33vw"
+                className="object-cover transition-all duration-500 group-hover:scale-105"
+              />
+            </div>
+            
+            {/* Caption */}
+            <div className="mt-3 text-center sm:text-left px-1">
+              <p className="font-sans text-sm font-medium text-zinc-300 group-hover:text-brand-cyan transition-colors duration-300">
+                {image.caption}
+              </p>
+              <span className="mt-1 font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">
+                Activity #{index + 1}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
