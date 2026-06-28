@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Mail, Phone, Download, MapPin } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -18,13 +19,23 @@ const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
+const rolesTH: Record<string, string> = {
+  "Full Stack Developer": "นักพัฒนาฟูลสแต็ก",
+  "Front-end Developer": "นักพัฒนาฟรอนต์เอนด์",
+  "Software Developer": "นักพัฒนาซอฟต์แวร์",
+  "Web Developer": "นักพัฒนาเว็บ",
+  "UX/UI Developer": "นักออกแบบพัฒนา UI/UX"
+};
+
 export default function Contact() {
+  const { t, language } = useLanguage();
+
   // Your static contact info variables (You can edit these directly in the code)
-  const name = "Chanachai Pansarakam";
+  const name = t("ชนะชัย ปานสาระคาม", "Chanachai Pansarakam");
   const email = "S6852D10001@sau.ac.th";
   const phone = "064-362-2965";
   const github = "github.com/boxersjb";
-  const location = "Bangkok, Thailand";
+  const location = t("กรุงเทพฯ, ประเทศไทย", "Bangkok, Thailand");
 
   // Dynamic role synced from the Home page role selector
   const [role, setRole] = useState("Full Stack Developer");
@@ -57,7 +68,6 @@ export default function Contact() {
     ctx.fillRect(0, 0, 800, 450);
 
     // 2. Neon Accent Glows
-    // Left-bottom purple glow
     const purpleGlow = ctx.createRadialGradient(100, 350, 10, 100, 350, 200);
     purpleGlow.addColorStop(0, "rgba(168, 85, 247, 0.15)");
     purpleGlow.addColorStop(1, "rgba(168, 85, 247, 0)");
@@ -66,7 +76,6 @@ export default function Contact() {
     ctx.arc(100, 350, 200, 0, Math.PI * 2);
     ctx.fill();
 
-    // Right-top cyan glow
     const cyanGlow = ctx.createRadialGradient(700, 100, 10, 700, 100, 200);
     cyanGlow.addColorStop(0, "rgba(6, 182, 212, 0.15)");
     cyanGlow.addColorStop(1, "rgba(6, 182, 212, 0)");
@@ -85,7 +94,6 @@ export default function Contact() {
     ctx.strokeRect(30, 30, 740, 390);
 
     // 4. Draw Initials Ring / Brand Mark (Left Side)
-    // Draw Initials Circle
     ctx.strokeStyle = "rgba(6, 182, 212, 0.3)";
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -97,7 +105,6 @@ export default function Contact() {
     ctx.arc(160, 225, 75, 0, Math.PI * 2);
     ctx.fill();
 
-    // Draw Monogram Initial
     const initial = name ? name.trim().charAt(0).toUpperCase() : "C";
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 72px sans-serif";
@@ -116,7 +123,10 @@ export default function Contact() {
     // Subtitle
     ctx.fillStyle = "#06b6d4"; // Cyan
     ctx.font = "bold 14px monospace";
-    ctx.fillText(`${role.toUpperCase()} PORTFOLIO`, 280, 130);
+    const roleText = language === "th" 
+      ? `พอร์ตโฟลิโอ ${rolesTH[role] || role}` 
+      : `${role.toUpperCase()} PORTFOLIO`;
+    ctx.fillText(roleText, 280, 130);
 
     // Divider
     ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
@@ -130,7 +140,7 @@ export default function Contact() {
     // Email
     ctx.fillStyle = "#a855f7"; // Violet label
     ctx.font = "bold 11px monospace";
-    ctx.fillText("EMAIL ADDRESS", 280, 195);
+    ctx.fillText(language === "th" ? "ที่อยู่อีเมล (EMAIL ADDRESS)" : "EMAIL ADDRESS", 280, 195);
     ctx.fillStyle = "#e4e4e7"; // zinc-200
     ctx.font = "16px sans-serif";
     ctx.fillText(email, 280, 218);
@@ -138,7 +148,7 @@ export default function Contact() {
     // Phone
     ctx.fillStyle = "#6366f1"; // Indigo label
     ctx.font = "bold 11px monospace";
-    ctx.fillText("PHONE NUMBER", 280, 265);
+    ctx.fillText(language === "th" ? "เบอร์โทรศัพท์ (PHONE NUMBER)" : "PHONE NUMBER", 280, 265);
     ctx.fillStyle = "#e4e4e7";
     ctx.font = "16px sans-serif";
     ctx.fillText(phone, 280, 288);
@@ -146,7 +156,7 @@ export default function Contact() {
     // GitHub
     ctx.fillStyle = "#06b6d4"; // Cyan label
     ctx.font = "bold 11px monospace";
-    ctx.fillText("GITHUB PROFILE", 280, 335);
+    ctx.fillText(language === "th" ? "ลิงก์โปรไฟล์ GITHUB" : "GITHUB PROFILE", 280, 335);
     ctx.fillStyle = "#e4e4e7";
     ctx.font = "16px sans-serif";
     ctx.fillText(github, 280, 358);
@@ -154,7 +164,7 @@ export default function Contact() {
     // Location (Far Right Column)
     ctx.fillStyle = "#71717a"; // zinc-500 label
     ctx.font = "bold 11px monospace";
-    ctx.fillText("BASE LOCATION", 530, 195);
+    ctx.fillText(language === "th" ? "สถานที่พำนักหลัก (LOCATION)" : "BASE LOCATION", 530, 195);
     ctx.fillStyle = "#e4e4e7";
     ctx.font = "16px sans-serif";
     ctx.fillText(location, 530, 218);
@@ -162,14 +172,20 @@ export default function Contact() {
     // Footer Stamp
     ctx.fillStyle = "rgba(255, 255, 255, 0.15)";
     ctx.font = "italic 10px monospace";
-    ctx.fillText("Generated dynamically from Portfolio Website", 510, 400);
+    ctx.fillText(
+      language === "th" 
+        ? "สร้างอัตโนมัติจากหน้าเว็บไซต์พอร์ตโฟลิโอ" 
+        : "Generated dynamically from Portfolio Website", 
+      510, 400
+    );
 
     // 7. Trigger Direct Image Download
     try {
       const dataURL = canvas.toDataURL("image/png");
       const link = document.createElement("a");
       link.href = dataURL;
-      link.download = `${name.trim().replace(/\s+/g, "_")}_Contact_Card.png`;
+      const filePrefix = language === "th" ? "นามบัตร" : "Contact_Card";
+      link.download = `${filePrefix}_${name.trim().replace(/\s+/g, "_")}.png`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -183,13 +199,16 @@ export default function Contact() {
       {/* Header */}
       <div className="mb-12 text-center">
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-          Get In{" "}
+          {t("ช่องทางการ", "Get In")}{" "}
           <span className="bg-gradient-to-r from-brand-cyan via-brand-indigo to-brand-violet bg-clip-text text-transparent">
-            Touch
+            {t("ติดต่อ", "Touch")}
           </span>
         </h1>
         <p className="mx-auto mt-2 max-w-xl text-sm text-zinc-400 font-mono">
-          My static contact information. The downloadable contact card on the right adjusts dynamically to your selected role.
+          {t(
+            "ข้อมูลติดต่อคงที่ของผม นามบัตรดิจิทัลทางขวาจะเปลี่ยนข้อมูลตำแหน่งงานเป้าหมายตามที่คุณกดเลือกในหน้าแรกครับ",
+            "My static contact information. The downloadable contact card on the right adjusts dynamically to your selected role."
+          )}
         </p>
       </div>
 
@@ -202,7 +221,7 @@ export default function Contact() {
               <Mail className="h-6 w-6" />
             </div>
             <div>
-              <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">Email Address</span>
+              <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">{t("ที่อยู่อีเมล", "Email Address")}</span>
               <a href={`mailto:${email}`} className="text-zinc-200 hover:text-brand-cyan font-sans text-sm font-semibold transition-colors duration-200">
                 {email}
               </a>
@@ -215,7 +234,7 @@ export default function Contact() {
               <Phone className="h-6 w-6" />
             </div>
             <div>
-              <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">Phone Number</span>
+              <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">{t("เบอร์โทรศัพท์", "Phone Number")}</span>
               <a href={`tel:${phone}`} className="text-zinc-200 hover:text-brand-indigo font-sans text-sm font-semibold transition-colors duration-200">
                 {phone}
               </a>
@@ -228,7 +247,7 @@ export default function Contact() {
               <GithubIcon className="h-6 w-6" />
             </div>
             <div>
-              <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">GitHub Profile</span>
+              <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">{t("ลิงก์โปรไฟล์ GitHub", "GitHub Profile")}</span>
               <a href={`https://${github}`} target="_blank" rel="noopener noreferrer" className="text-zinc-200 hover:text-brand-violet font-sans text-sm font-semibold transition-colors duration-200">
                 {github}
               </a>
@@ -241,7 +260,7 @@ export default function Contact() {
               <MapPin className="h-6 w-6" />
             </div>
             <div>
-              <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">Base Location</span>
+              <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">{t("สถานที่พำนักหลัก", "Base Location")}</span>
               <span className="text-zinc-300 font-sans text-sm font-semibold">
                 {location}
               </span>
@@ -265,21 +284,29 @@ export default function Contact() {
                   <div>
                     <h4 className="text-xs font-bold text-white truncate max-w-[130px]">{name}</h4>
                     <span className="text-[8px] font-mono text-brand-cyan tracking-wider block uppercase">
-                      {isMounted ? role : "Full Stack Developer"}
+                      {isMounted ? t(rolesTH[role] || role, role) : "Full Stack Developer"}
                     </span>
                   </div>
                 </div>
                 <div className="space-y-1 text-[10px]">
-                  <p className="truncate text-zinc-400"><strong className="font-mono text-[8px] text-brand-violet mr-1">EM:</strong>{email}</p>
-                  <p className="truncate text-zinc-400"><strong className="font-mono text-[8px] text-brand-indigo mr-1">PH:</strong>{phone}</p>
-                  <p className="truncate text-zinc-400"><strong className="font-mono text-[8px] text-brand-cyan mr-1">GH:</strong>{github}</p>
-                  <p className="truncate text-zinc-400"><strong className="font-mono text-[8px] text-zinc-500 mr-1">LO:</strong>{location}</p>
+                  <p className="truncate text-zinc-400">
+                    <strong className="font-mono text-[8px] text-brand-violet mr-1">EM:</strong>{email}
+                  </p>
+                  <p className="truncate text-zinc-400">
+                    <strong className="font-mono text-[8px] text-brand-indigo mr-1">PH:</strong>{phone}
+                  </p>
+                  <p className="truncate text-zinc-400">
+                    <strong className="font-mono text-[8px] text-brand-cyan mr-1">GH:</strong>{github}
+                  </p>
+                  <p className="truncate text-zinc-400">
+                    <strong className="font-mono text-[8px] text-zinc-500 mr-1">LO:</strong>{location}
+                  </p>
                 </div>
               </div>
 
-              <h3 className="font-display text-lg font-bold text-white mb-2">Digital Contact Card</h3>
+              <h3 className="font-display text-lg font-bold text-white mb-2">{t("นามบัตรดิจิทัล", "Digital Contact Card")}</h3>
               <p className="text-xs text-zinc-400 font-sans leading-relaxed max-w-[200px] mb-6">
-                Generates a customized, dynamic high-res PNG image matching your selected role.
+                {t("สร้างไฟล์ภาพนามบัตร PNG ความละเอียดสูงที่สลับตำแหน่งงานเป้าหมายตามคุณเลือกโดยอัตโนมัติ", "Generates a customized, dynamic high-res PNG image matching your selected role.")}
               </p>
             </div>
 
@@ -288,7 +315,7 @@ export default function Contact() {
               className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-cyan to-brand-indigo px-5 py-3 font-display text-sm font-semibold text-white shadow-lg shadow-brand-cyan/15 hover:shadow-brand-indigo/25 hover:opacity-95 transition-all duration-300 cursor-pointer focus:outline-none"
             >
               <Download className="h-4 w-4" />
-              Download Contact Card
+              {t("ดาวน์โหลดนามบัตร", "Download Contact Card")}
             </button>
           </div>
         </div>

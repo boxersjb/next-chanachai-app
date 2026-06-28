@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { Mail } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -16,23 +19,10 @@ const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect width="4" height="12" x="2" y="9" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="mt-auto border-t border-white/5 bg-[#030014]/40 py-8 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -40,39 +30,30 @@ export default function Footer() {
           {/* Logo & Copyright */}
           <div className="text-center sm:text-left">
             <Link href="/" className="font-display font-semibold tracking-tight text-white">
-              PORTFOLIO <span className="text-zinc-500 font-normal">| Full Stack Developer</span>
+              PORTFOLIO <span className="text-zinc-500 font-normal">| {t("นักพัฒนาซอฟต์แวร์", "Software Developer")}</span>
             </Link>
             <p className="mt-2 text-xs font-mono text-zinc-500">
-              © {new Date().getFullYear()} Chanachai. All rights reserved.
+              © {new Date().getFullYear()} {t("ชนะชัย ปานสาระคาม. สงวนลิขสิทธิ์ทั้งหมด.", "Chanachai Pansarakam. All rights reserved.")}
             </p>
           </div>
 
           {/* Contact Details Quick View */}
           <div className="flex items-center gap-4">
             <a
-              href="mailto:contact@example.com"
+              href="mailto:S6852D10001@sau.ac.th"
               className="rounded-full p-2 text-zinc-400 hover:bg-white/5 hover:text-white transition-all duration-200"
-              title="Email Me"
+              title={t("ส่งอีเมลหาฉัน", "Email Me")}
             >
               <Mail className="h-5 w-5" />
             </a>
             <a
-              href="https://github.com"
+              href="https://github.com/boxersjb"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full p-2 text-zinc-400 hover:bg-white/5 hover:text-white transition-all duration-200"
-              title="GitHub Profile"
+              title={t("ลิงก์โปรไฟล์ GitHub", "GitHub Profile")}
             >
               <GithubIcon className="h-5 w-5" />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full p-2 text-zinc-400 hover:bg-white/5 hover:text-white transition-all duration-200"
-              title="LinkedIn Profile"
-            >
-              <LinkedinIcon className="h-5 w-5" />
             </a>
           </div>
         </div>

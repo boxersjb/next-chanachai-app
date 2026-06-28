@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Monitor, Code2, Server, Database, Terminal, Sparkles, Award } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface SkillItem {
   name: string;
@@ -10,7 +11,8 @@ interface SkillItem {
 }
 
 interface SkillCategory {
-  category: string;
+  categoryTH: string;
+  categoryEN: string;
   icon: React.ElementType;
   skills: SkillItem[];
   colorClass: string;
@@ -18,10 +20,19 @@ interface SkillCategory {
   relevance: string[]; // List of roles this category is highly relevant to
 }
 
+const rolesTH: Record<string, string> = {
+  "Full Stack Developer": "นักพัฒนาฟูลสแต็ก",
+  "Front-end Developer": "นักพัฒนาฟรอนต์เอนด์",
+  "Software Developer": "นักพัฒนาซอฟต์แวร์",
+  "Web Developer": "นักพัฒนาเว็บ",
+  "UX/UI Developer": "นักออกแบบพัฒนา UI/UX"
+};
+
 export default function Skills() {
   const [selectedRole, setSelectedRole] = useState("Full Stack Developer");
   const [isMounted, setIsMounted] = useState(false);
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   // Sync role state with localStorage on mount
   useEffect(() => {
@@ -34,9 +45,16 @@ export default function Skills() {
     }, 0);
   }, []);
 
+  const translateStatus = (status: string) => {
+    if (status === "Advanced") return t("ระดับสูง", "Advanced");
+    if (status === "Intermediate") return t("ระดับกลาง", "Intermediate");
+    return t("ระดับเชี่ยวชาญ", "Expert");
+  };
+
   const skillCategories: SkillCategory[] = [
     {
-      category: "Frontend Core",
+      categoryTH: "ส่วนติดต่อผู้ใช้งาน (Frontend)",
+      categoryEN: "Frontend Core",
       icon: Monitor,
       colorClass: "text-brand-cyan bg-brand-cyan/10 border-brand-cyan/20",
       glowClass: "group-hover:border-brand-cyan/30 group-hover:shadow-[0_0_20px_rgba(6,182,212,0.15)]",
@@ -47,7 +65,8 @@ export default function Skills() {
       ],
     },
     {
-      category: "JavaScript Ecosystem",
+      categoryTH: "ระบบนิเวศ JavaScript (JS Ecosystem)",
+      categoryEN: "JavaScript Ecosystem",
       icon: Code2,
       colorClass: "text-brand-indigo bg-brand-indigo/10 border-brand-indigo/20",
       glowClass: "group-hover:border-brand-indigo/30 group-hover:shadow-[0_0_20px_rgba(99,102,241,0.15)]",
@@ -58,7 +77,8 @@ export default function Skills() {
       ],
     },
     {
-      category: "Backend Development",
+      categoryTH: "การพัฒนาส่วนหลังบ้าน (Backend)",
+      categoryEN: "Backend Development",
       icon: Server,
       colorClass: "text-brand-violet bg-brand-violet/10 border-brand-violet/20",
       glowClass: "group-hover:border-brand-violet/30 group-hover:shadow-[0_0_20px_rgba(168,85,247,0.15)]",
@@ -70,7 +90,8 @@ export default function Skills() {
       ],
     },
     {
-      category: "Database & Backend-as-a-Service",
+      categoryTH: "ระบบจัดการฐานข้อมูล (Database)",
+      categoryEN: "Database & Backend-as-a-Service",
       icon: Database,
       colorClass: "text-brand-cyan bg-brand-cyan/10 border-brand-cyan/20",
       glowClass: "group-hover:border-brand-cyan/30 group-hover:shadow-[0_0_20px_rgba(6,182,212,0.15)]",
@@ -82,7 +103,8 @@ export default function Skills() {
       ],
     },
     {
-      category: "Tools & DevOps Infrastructure",
+      categoryTH: "เครื่องมือและสถาปัตยกรรมระบบ (DevOps)",
+      categoryEN: "Tools & DevOps Infrastructure",
       icon: Terminal,
       colorClass: "text-brand-indigo bg-brand-indigo/10 border-brand-indigo/20",
       glowClass: "group-hover:border-brand-indigo/30 group-hover:shadow-[0_0_20px_rgba(99,102,241,0.15)]",
@@ -102,22 +124,22 @@ export default function Skills() {
       <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="text-center md:text-left">
           <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Technical{" "}
+            {t("ทักษะความ", "Technical")}{" "}
             <span className="bg-gradient-to-r from-brand-cyan via-brand-indigo to-brand-violet bg-clip-text text-transparent">
-              Proficiency
+              {t("เชี่ยวชาญ", "Proficiency")}
             </span>
           </h1>
           <p className="mt-2 text-sm text-zinc-400 font-mono">
-            Interactive skill level analysis tailored dynamically to your evaluating criteria.
+            {t("การวิเคราะห์ระดับทักษะความสามารถทางเทคนิค ปรับตามตำแหน่งเป้าหมายที่เลือกไว้", "Interactive skill level analysis tailored dynamically to your evaluating criteria.")}
           </p>
         </div>
 
         {/* Selected Role Indicator Badge */}
         <div className="self-center md:self-end inline-flex items-center gap-2 rounded-xl bg-brand-indigo/10 border border-brand-indigo/20 px-4 py-2 font-sans text-xs font-semibold text-zinc-300 backdrop-blur shadow-lg shadow-brand-indigo/5">
           <Sparkles className="h-4 w-4 text-brand-cyan animate-pulse" />
-          <span>Evaluating for: </span>
+          <span>{t("กำลังพิจารณาตำแหน่ง: ", "Evaluating for: ")}</span>
           <strong className="text-white bg-white/5 px-2 py-0.5 rounded border border-white/5">
-            {isMounted ? selectedRole : "Full Stack Developer"}
+            {isMounted ? t(rolesTH[selectedRole] || selectedRole, selectedRole) : "Full Stack Developer"}
           </strong>
         </div>
       </div>
@@ -125,20 +147,20 @@ export default function Skills() {
       {/* Stack Summary Grid */}
       <div className="grid gap-4 grid-cols-2 md:grid-cols-4 mb-10">
         <div className="glass-panel rounded-xl p-4 flex flex-col justify-center">
-          <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest block">Main Tech Stack</span>
+          <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest block">{t("ภาษาเทคโนโลยีหลัก", "Main Tech Stack")}</span>
           <strong className="text-sm font-semibold text-white mt-1">JavaScript / TS / Next.js</strong>
         </div>
         <div className="glass-panel rounded-xl p-4 flex flex-col justify-center">
-          <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest block">Core Database</span>
+          <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest block">{t("ฐานข้อมูลแกนหลัก", "Core Database")}</span>
           <strong className="text-sm font-semibold text-brand-cyan mt-1">MySQL & Supabase</strong>
         </div>
         <div className="glass-panel rounded-xl p-4 flex flex-col justify-center">
-          <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest block">Infrastructure</span>
-          <strong className="text-sm font-semibold text-brand-indigo mt-1">Docker Containers</strong>
+          <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest block">{t("โครงสร้างระบบหลัก", "Infrastructure")}</span>
+          <strong className="text-sm font-semibold text-brand-indigo mt-1">{t("ตู้คอนเทนเนอร์ Docker", "Docker Containers")}</strong>
         </div>
         <div className="glass-panel rounded-xl p-4 flex flex-col justify-center">
-          <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest block">Methodology</span>
-          <strong className="text-sm font-semibold text-brand-violet mt-1">Agile / Git Flow</strong>
+          <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest block">{t("ระบบบริหารจัดส่งโค้ด", "Methodology")}</span>
+          <strong className="text-sm font-semibold text-brand-violet mt-1">{t("การทำงานแบบ Agile / Git Flow", "Agile / Git Flow")}</strong>
         </div>
       </div>
 
@@ -159,7 +181,7 @@ export default function Skills() {
               {isHighlyRelevant && (
                 <div className="absolute top-4 right-4 inline-flex items-center gap-1 rounded bg-brand-cyan/10 border border-brand-cyan/20 px-2 py-0.5 font-mono text-[9px] font-bold text-brand-cyan tracking-wider">
                   <Award className="h-3 w-3" />
-                  <span>KEY ROLE REQUIREMENT</span>
+                  <span>{t("ทักษะจำเป็นสำหรับตำแหน่ง", "KEY ROLE REQUIREMENT")}</span>
                 </div>
               )}
 
@@ -170,10 +192,10 @@ export default function Skills() {
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-bold text-white tracking-tight">
-                    {cat.category}
+                    {t(cat.categoryTH, cat.categoryEN)}
                   </h3>
                   <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider block mt-0.5">
-                    {cat.skills.length} core competencies
+                    {cat.skills.length} {t("ทักษะความเชี่ยวชาญแกนหลัก", "core competencies")}
                   </span>
                 </div>
               </div>
@@ -196,7 +218,7 @@ export default function Skills() {
                         </span>
                         <div className="flex items-center gap-2">
                           <span className="font-mono text-[10px] text-zinc-400">
-                            {skill.status}
+                            {translateStatus(skill.status)}
                           </span>
                           <span className="font-mono text-xs font-bold text-brand-cyan">
                             {skill.level}%
@@ -220,7 +242,7 @@ export default function Skills() {
                           isHovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1"
                         }`}
                       >
-                        Self-assessed level: {skill.status}
+                        {t("ระดับประเมิน: ", "Self-assessed: ")} {translateStatus(skill.status)}
                       </div>
                     </div>
                   );

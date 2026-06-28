@@ -1,36 +1,41 @@
+"use client";
+
 import Image from "next/image";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Gallery() {
+  const { t } = useLanguage();
+
   const galleryImages = [
     {
       src: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=600&auto=format&fit=crop",
       alt: "Writing clean JS code on VS Code",
-      caption: "Writing clean JS code on VS Code",
+      caption: t("เขียนโค้ดภาษา JS ที่สะอาดและเป็นระเบียบบน VS Code", "Writing clean JS code on VS Code"),
     },
     {
       src: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=600&auto=format&fit=crop",
       alt: "Polishing UX interactions on client app",
-      caption: "Polishing UX interactions on client app",
+      caption: t("ปรับแต่งรายละเอียดปฏิสัมพันธ์ UX บนฝั่งแอปพลิเคชันไคลเอนต์", "Polishing UX interactions on client app"),
     },
     {
       src: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600&auto=format&fit=crop",
       alt: "Reviewing database tables and structures",
-      caption: "Reviewing database tables and structures",
+      caption: t("ตรวจสอบโครงสร้างความสัมพันธ์และคีย์ตารางข้อมูลในระบบ Database", "Reviewing database tables and structures"),
     },
     {
       src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop",
       alt: "Debugging dark theme configurations",
-      caption: "Debugging dark theme configurations",
+      caption: t("ตรวจสอบดีบักการตั้งค่าธีมสีเข้ม (Dark Theme) ของโปรเจกต์", "Debugging dark theme configurations"),
     },
     {
       src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=600&auto=format&fit=crop",
       alt: "Pair programming in Scrum/Agile session",
-      caption: "Pair programming in Scrum/Agile session",
+      caption: t("การทำงานร่วมกันแบบโปรแกรมมิ่งคู่ (Pair Programming) ในทีม Scrum", "Pair programming in Scrum/Agile session"),
     },
     {
       src: "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=600&auto=format&fit=crop",
       alt: "Deploying Docker container images to cloud",
-      caption: "Deploying Docker container images to cloud",
+      caption: t("การแพ็กและพุช Docker Image ขึ้นไปรันบนระบบ Cloud", "Deploying Docker container images to cloud"),
     },
   ];
 
@@ -39,13 +44,13 @@ export default function Gallery() {
       {/* Header */}
       <div className="mb-12 text-center sm:text-left">
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-          Coding{" "}
+          {t("แกลเลอรีการ", "Coding")}{" "}
           <span className="bg-gradient-to-r from-brand-cyan to-brand-violet bg-clip-text text-transparent">
-            Gallery
+            {t("ทำงาน", "Gallery")}
           </span>
         </h1>
         <p className="mt-2 text-sm text-zinc-400 font-mono">
-          Visual glimpses into my daily coding setup, team discussions, and developer environments.
+          {t("ภาพถ่ายบรรยากาศการจัดสภาพแวดล้อมการทำงาน การโค้ดดิ้ง และคอมมูนิตี้พัฒนาของผม", "Visual glimpses into my daily coding setup, team discussions, and developer environments.")}
         </p>
       </div>
 
@@ -73,7 +78,7 @@ export default function Gallery() {
                 {image.caption}
               </p>
               <span className="mt-1 font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">
-                Activity #{index + 1}
+                {t("กิจกรรมที่", "Activity")} #{index + 1}
               </span>
             </div>
           </div>

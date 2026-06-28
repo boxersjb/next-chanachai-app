@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-space-grotesk), sans-serif;
-  --font-mono: var(--font-fira-code), monospace;
+  --font-sans: var(--font-inter), var(--font-kanit), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-kanit), sans-serif;
+  --font-mono: var(--font-fira-code), var(--font-kanit), monospace;
   
   --color-brand-bg: #030014;
   --color-brand-card: rgba(13, 10, 33, 0.45);
@@ -22,7 +22,7 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
