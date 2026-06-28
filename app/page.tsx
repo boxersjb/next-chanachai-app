@@ -75,6 +75,7 @@ export default function Home() {
               src="/profile.jpg"
               alt="Chanachai Profile Avatar"
               fill
+              sizes="(max-width: 768px) 144px, 160px"
               priority
               className="object-cover"
             />

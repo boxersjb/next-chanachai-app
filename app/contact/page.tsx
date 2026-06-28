@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { Mail, Phone, Download, MapPin } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -31,7 +32,7 @@ export default function Contact() {
   const { t, language } = useLanguage();
 
   // Your static contact info variables (You can edit these directly in the code)
-  const name = t("ชนะชัย ปานสาระคาม", "Chanachai Pansarakam");
+  const name = t("ชนะชัย พันสารคาม", "Chanachai Pansarakam");
   const email = "S6852D10001@sau.ac.th";
   const phone = "064-362-2965";
   const github = "github.com/boxersjb";
@@ -52,8 +53,27 @@ export default function Contact() {
     }, 0);
   }, []);
 
+  // Helper to load image asynchronously for canvas drawing
+  const loadImage = (src: string): Promise<HTMLImageElement> => {
+    return new Promise((resolve, reject) => {
+      const img = new window.Image();
+      img.crossOrigin = "anonymous";
+      img.src = src;
+      img.onload = () => resolve(img);
+      img.onerror = (err) => reject(err);
+    });
+  };
+
   // Dynamic canvas-based image downloader
-  const handleDownloadCard = () => {
+  const handleDownloadCard = async () => {
+    // Pre-load profile image
+    let profileImg: HTMLImageElement | null = null;
+    try {
+      profileImg = await loadImage("/profile.jpg");
+    } catch (err) {
+      console.warn("Could not load profile.jpg for canvas drawing, falling back to monogram", err);
+    }
+
     const canvas = document.createElement("canvas");
     canvas.width = 800;
     canvas.height = 450;
@@ -93,24 +113,44 @@ export default function Contact() {
     ctx.lineWidth = 1;
     ctx.strokeRect(30, 30, 740, 390);
 
-    // 4. Draw Initials Ring / Brand Mark (Left Side)
-    ctx.strokeStyle = "rgba(6, 182, 212, 0.3)";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(160, 225, 75, 0, Math.PI * 2);
-    ctx.stroke();
+    // 4. Draw Profile Image / Fallback Initials (Left Side)
+    if (profileImg) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(160, 225, 75, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      
+      // Draw profile image cropped inside the circle
+      ctx.drawImage(profileImg, 160 - 75, 225 - 75, 150, 150);
+      ctx.restore();
 
-    ctx.fillStyle = "rgba(255, 255, 255, 0.02)";
-    ctx.beginPath();
-    ctx.arc(160, 225, 75, 0, Math.PI * 2);
-    ctx.fill();
+      // Circular Ring border
+      ctx.strokeStyle = "rgba(6, 182, 212, 0.4)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(160, 225, 75, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      // Fallback ring & Monogram letter
+      ctx.strokeStyle = "rgba(6, 182, 212, 0.3)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(160, 225, 75, 0, Math.PI * 2);
+      ctx.stroke();
 
-    const initial = name ? name.trim().charAt(0).toUpperCase() : "C";
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 72px sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(initial, 160, 225);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.02)";
+      ctx.beginPath();
+      ctx.arc(160, 225, 75, 0, Math.PI * 2);
+      ctx.fill();
+
+      const initial = name ? name.trim().charAt(0).toUpperCase() : "C";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 72px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(initial, 160, 225);
+    }
 
     // 5. Draw Header Metadata (Right Side)
     ctx.textAlign = "left";
@@ -278,8 +318,14 @@ export default function Contact() {
               {/* Dynamic Mini Card Preview */}
               <div className="w-full bg-[#0d0a21]/80 rounded-xl p-4 mb-6 border border-white/5 text-left font-sans shadow-inner">
                 <div className="flex items-center gap-3 border-b border-white/5 pb-2.5 mb-2.5">
-                  <div className="h-8 w-8 rounded-full bg-brand-cyan/20 border border-brand-cyan/40 flex items-center justify-center font-bold text-sm text-brand-cyan">
-                    {name ? name.trim().charAt(0).toUpperCase() : "C"}
+                  <div className="relative h-8 w-8 rounded-full overflow-hidden border border-brand-cyan/40">
+                    <Image
+                      src="/profile.jpg"
+                      alt="Chanachai Profile Avatar"
+                      fill
+                      sizes="32px"
+                      className="object-cover"
+                    />
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-white truncate max-w-[130px]">{name}</h4>
